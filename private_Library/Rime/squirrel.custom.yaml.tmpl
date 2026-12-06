@@ -1,50 +1,56 @@
 # squirrel.custom.yaml
-# 鼠须管 (Squirrel) 程序员专属定制配置
+# 鼠须管 (Squirrel) 定制配置
 
 patch:
-  # 强制横排显示候选词
-  # style/horizontal: true
-  # style/candidate_list_layout: linear
   # 【1. 基础交互逻辑】
   "ascii_composer/good_old_caps_lock": false # true: CapsLock 切换大小写; false: CapsLock 切换中英
   "ascii_composer/switch_key":
-    #Shift_L: commit_code      # 左 Shift: 上屏当前编码并切换中英
-    Shift_L: clear # 切换到英文模式，并清除当前已输入的字母
-    Shift_R: noop # 右 Shift: 禁用（防止游戏或快捷键误触）
+    # Shift_L: commit_code    # 左 Shift: 上屏当前编码并切换中英
+    Shift_L: clear            # 切换到英文模式，并清除当前已输入的字母
+    Shift_R: noop             # 右 Shift: 禁用（防止游戏或快捷键误触）
     Control_L: noop
     Control_R: noop
     Caps_Lock: noop
     Eisu_toggle: clear
 
-  # 【2. 特定应用默认英文模式】
-  # 适合终端、IDE、启动器等不需要中文的环境
-  app_options:
-    com.apple.Terminal:
-      ascii_mode: true
-    com.googlecode.iterm2:
-      ascii_mode: true
-    com.microsoft.VSCode:
-      ascii_mode: true
-    com.jetbrains.intellij:
-      ascii_mode: true
-    com.apple.dt.Xcode:
-      ascii_mode: true
-    com.readdle.PDFExpert:
-      ascii_mode: true
-    com.runningwithcrayons.Alfred:
-      ascii_mode: true
-    com.raycast.macos:
-      ascii_mode: true
+  # 【2. 特定应用策略】
+  # 使用 "app_options/<bundle_id>" 路径写法，避免整块覆盖 squirrel.yaml 的默认配置
+  "app_options/com.google.Chrome":
+    inline: true              # 修复 Google Docs 等 Canvas/Web 编辑器无法输入中文
+  "app_options/com.apple.Safari":
+    inline: true
+  "app_options/com.microsoft.edgemac":
+    inline: true
+  "app_options/ru.keepcoder.Telegram":
+    inline: true
+  "app_options/com.apple.Spotlight":
+    ascii_mode: true
+  "app_options/com.apple.Terminal":
+    ascii_mode: true
+    no_inline: true
+  "app_options/com.googlecode.iterm2":
+    ascii_mode: true
+    no_inline: true
+  "app_options/com.microsoft.VSCode":
+    ascii_mode: true
+  "app_options/com.jetbrains.intellij":
+    ascii_mode: true
+  "app_options/com.apple.dt.Xcode":
+    ascii_mode: true
+  "app_options/com.readdle.PDFExpert":
+    ascii_mode: true
+  "app_options/com.runningwithcrayons.Alfred":
+    ascii_mode: true
+  "app_options/com.raycast.macos":
+    ascii_mode: true
 
   # 【3. 皮肤与视觉外观】
-  # 这里引用了雾凇拼音推荐的配置，或自定义外观
-  style:
-    color_scheme: rime_ice # 使用雾凇拼音自带的浅色主题å
-    color_scheme_dark: dark_p_i # 使用雾凇拼音自带的深色主题
-    font_face: "PingFang SC" # 设置中文字体
-    font_point: 16 # 字号
-    line_spacing: 5 # 行间距
-    corner_radius: 8 # 窗口圆角
-    horizontal: true # true: 横排显示候选词; false: 竖排
-    candidate_list_layout: linear
+  # 使用 "style/<key>" 路径写法，保留 inline_preedit / memorize_size 等默认行为
+  "style/color_scheme": clean_white
+  "style/color_scheme_dark": mojave_dark
+  "style/candidate_list_layout": linear
+  "style/font_face": "PingFang SC"
+  "style/font_point": 16
+  "style/line_spacing": 5
+  "style/corner_radius": 8
 
